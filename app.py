@@ -9,7 +9,15 @@ LABELS = ["Angry", "Disgust", "Fear", "Happy", "Neutral", "Sad", "Surprise"]
 
 @st.cache_resource
 def load():
-    brain = ort.InferenceSession("emotion.onnx", providers=["CPUExecutionProvider"])
+    MODEL_PATH = os.path.join(
+    os.path.dirname(_file_),
+    "emotion.onnx"
+)
+
+brain = ort.InferenceSession(
+    MODEL_PATH,
+    providers=["CPUExecutionProvider"]
+)
     finder = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
     return brain, finder
 
